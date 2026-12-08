@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import {
   ArrowRight,
   Download,
+  Github,
   Linkedin,
   Mail,
   Pause,
@@ -118,9 +119,9 @@ export function HeroSection() {
 
           {/* Concise Resume Context */}
           <p className="animate-fade-in delay-200 text-sm sm:text-[15px] text-[#9ca3af] max-w-xl leading-relaxed">
-            3+ years shipping production web platforms, FastAPI microservices,
-            LangGraph multi-agent workflows, and Multimodal RAG pipelines with
-            Python, vector databases, and AWS.
+            3+ years building production web applications, LLM chatbots, RAG
+            pipelines, and multi-agent workflows with LangGraph, MCP, FastAPI,
+            vector databases, guardrails, and Human-in-the-Loop control.
           </p>
 
           {/* Primary CTAs + Direct Links (No GitHub) */}
@@ -162,6 +163,17 @@ export function HeroSection() {
                 className="w-10 h-10 rounded-full bg-white/[0.04] hover:bg-[#8b5cf6]/20 border border-white/10 hover:border-[#8b5cf6]/60 flex items-center justify-center text-[#d1d5db] hover:text-white transition-all hover:-translate-y-0.5"
               >
                 <Mail className="w-4 h-4" />
+              </a>
+
+              <a
+                href={profile.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                title="GitHub"
+                className="w-10 h-10 rounded-full bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 hover:border-white/30 flex items-center justify-center text-[#d1d5db] hover:text-white transition-all hover:-translate-y-0.5"
+              >
+                <Github className="w-4 h-4" />
               </a>
 
               <a

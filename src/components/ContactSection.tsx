@@ -9,6 +9,7 @@ import {
   Clock,
   Copy,
   Download,
+  Github,
   Linkedin,
   Phone,
   Send,
@@ -236,7 +237,7 @@ export function ContactSection() {
                 <div className="font-mono text-[11px] tracking-widest uppercase text-[#9ca3af] mb-3">
                   PROFILES &amp; RESUME
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <a
                     href={profile.linkedinUrl}
                     target="_blank"
@@ -246,6 +247,19 @@ export function ContactSection() {
                     <span className="inline-flex items-center gap-2">
                       <Linkedin className="w-4 h-4 text-[#60a5fa]" />
                       <span>LINKEDIN</span>
+                    </span>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#9ca3af]" />
+                  </a>
+
+                  <a
+                    href={profile.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between px-4 py-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-white/30 font-mono text-xs text-white transition-all"
+                  >
+                    <span className="inline-flex items-center gap-2">
+                      <Github className="w-4 h-4 text-[#d1d5db]" />
+                      <span>GITHUB</span>
                     </span>
                     <ArrowUpRight className="w-3.5 h-3.5 text-[#9ca3af]" />
                   </a>

@@ -72,11 +72,12 @@ export const portfolioData = {
     phone: "+91-8959379149",
     location: "India • Remote / On-site",
     availability: "Available for work",
-    linkedinUrl: "https://www.linkedin.com/in/aditya-pathak",
+    linkedinUrl: "https://www.linkedin.com/in/aditya-pathak-72753910a/",
+    githubUrl: "https://github.com/AdityaPathak07",
     resumeUrl: "/api/resume",
     currentFocus: {
       label: "CURRENTLY",
-      title: "WordPress Developer @ Vsplash · M.Tech GenAI @ IIT Jammu",
+      title: "M.Tech GenAI @ IIT Jammu · Building Agentic AI Systems",
       stack: ["LangGraph", "MCP", "FastAPI", "Pinecone", "Python", "AWS"],
     },
     copyrightYear: 2026,
@@ -84,7 +85,7 @@ export const portfolioData = {
 
   about: {
     summary:
-      "Software Engineer with 3+ years of experience building scalable production applications, backend APIs, and integrations. Skilled in developing LLM applications, agentic workflows, RAG pipelines, and NLP solutions using Python, LangGraph, LangChain, FastAPI, vector databases, Docker, and cloud LLM APIs.",
+      "Software Engineer with 3+ years of experience building production web applications for clients, including LLM chatbots, RAG pipelines, and multi-agent workflows. Hands-on with LangGraph, LangChain, MCP, FastAPI, Pinecone, and pgvector, with a focus on guardrails, human-in-the-loop control, and reliable, grounded answers. Currently pursuing M.Tech in Generative AI & Data Science at IIT Jammu.",
     pillars: [
       {
         code: "PILLAR 01",
@@ -96,14 +97,12 @@ export const portfolioData = {
         code: "PILLAR 02",
         title: "Production Web & Backend APIs",
         description:
-          "Shipping 100+ production web applications, modular React components, FastAPI microservices, and external REST integrations tuned for Core Web Vitals and organic growth.",
+          "Delivering production WordPress and WooCommerce platforms, custom React/Gutenberg integrations, secure REST APIs, FastAPI services, and measurable Core Web Vitals improvements.",
       },
     ],
     metrics: [
       { value: "3+", label: "YEARS EXPERIENCE" },
-      { value: "100+", label: "PRODUCTION APPS" },
-      { value: "+40%", label: "ORGANIC TRAFFIC LIFT" },
-      { value: "15+", label: "API INTEGRATIONS" },
+      { value: "50+", label: "CLIENT WEBSITES" },
     ],
   },
 
@@ -120,6 +119,7 @@ export const portfolioData = {
         "Architected a multi-agent travel planning system using LangGraph and MCP, orchestrating specialized sub-agents (itinerary, booking, and budget) via a Supervisor-based workflow.",
         "Implemented input guardrails for prompt/request validation and stateful Human-in-the-Loop (HITL) approval gates to pause execution for user review before finalizing itineraries.",
         "Built a FastAPI backend integrated with custom MCP servers and client helpers to standardize external API tool-calling, state persistence, and inter-agent communication.",
+        "Implemented persistent, resumable workflows with LangGraph's PostgreSQL checkpointer and end-to-end LangSmith tracing for agent runs, tool calls, latency, and token usage.",
       ],
       tags: [
         "LangGraph",
@@ -155,6 +155,30 @@ export const portfolioData = {
       architectureNote:
         "PyMuPDF Parser -> Text + Vision LLM Summarizer -> Pinecone Hybrid Index -> Re-Ranked Context -> Source-Cited Streamlit UI",
     },
+    {
+      id: "ai-voice-coding-assistant",
+      index: "03",
+      category: "Voice AI · Agentic Coding",
+      title: "AI Voice Coding Assistant",
+      subtitle: "CONVERSATIONAL CODEBASE ASSISTANT",
+      summary:
+        "Voice-controlled coding assistant that generates code, explains project context, and writes files safely through natural conversation.",
+      highlights: [
+        "Engineered a streaming voice pipeline from speech recognition through Gemini to OpenAI TTS, reducing response latency from 25.5 seconds to 2.4 seconds by speaking sentence-sized chunks while the model generated text.",
+        "Designed a stateful LangGraph workflow using StateGraph, ToolNode, and checkpointing, with tools to create files and read project files.",
+        "Added Human-in-the-Loop approval through LangGraph interrupts before file writes or overwrites, plus path validation that blocks absolute paths and traversal to sandbox writes.",
+      ],
+      tags: [
+        "Gemini",
+        "OpenAI TTS",
+        "LangGraph",
+        "StateGraph",
+        "Tool Calling",
+        "HITL",
+      ],
+      architectureNote:
+        "Speech Recognition -> Gemini + LangGraph -> ToolNode -> HITL Approval -> Path Validation -> Safe File Tools",
+    },
   ] satisfies ProjectItem[],
 
   experience: [
@@ -162,17 +186,22 @@ export const portfolioData = {
       id: "vsplash",
       role: "WordPress Developer",
       company: "Vsplash",
-      period: "11/2024 – Present",
-      badge: "CURRENT ROLE",
+      period: "11/2024 – 10/2026",
+      badge: "AI & WEB ENGINEERING",
       bullets: [
-        "Engineered 100+ production WordPress and WooCommerce web applications from Figma designs, optimizing performance and Core Web Vitals to drive up to 40% organic traffic growth.",
-        "Built and extended modular React front-end components and custom Gutenberg blocks, delivering responsive, scalable UI experiences across client deployments.",
+        "Built and deployed an AI chatbot for e-commerce clients using the OpenAI API, integrated into WordPress/WooCommerce through a custom plugin with secure REST endpoints.",
+        "Built a RAG pipeline with OpenAI embeddings and PostgreSQL (pgvector) that indexed WooCommerce products and support content and stayed synchronized through WordPress hooks.",
+        "Developed custom Gutenberg blocks in React that call the OpenAI API to generate WooCommerce product descriptions, with a review step before publishing.",
+        "Developed and optimized 50+ client WordPress and WooCommerce websites from Figma designs, improving Core Web Vitals and contributing to up to 40% organic traffic growth.",
       ],
       tags: [
         "WordPress",
         "WooCommerce",
         "React",
         "Gutenberg Blocks",
+        "OpenAI",
+        "RAG",
+        "pgvector",
         "Core Web Vitals",
         "Figma",
       ],
@@ -184,10 +213,11 @@ export const portfolioData = {
       period: "03/2024 – 11/2024",
       badge: "PRODUCTION & SEO",
       bullets: [
-        "Integrated WooCommerce and external REST APIs across 15+ client platforms.",
-        "Executed technical SEO and on-page optimization strategies across 20+ client websites.",
+        "Engineered AI chatbots for healthcare and restaurant client websites using the OpenAI API, integrated through custom WordPress plugins and secure server-side REST endpoints.",
+        "Designed system prompts and guardrails for the healthcare assistant to answer only from approved clinic content and avoid medical advice; configured restaurant assistance for menu, hours, and reservation questions.",
+        "Improved technical SEO, on-page optimization, and Core Web Vitals for client WordPress sites, contributing to up to 40% organic traffic growth.",
       ],
-      tags: ["WooCommerce", "REST APIs", "Technical SEO", "WordPress"],
+      tags: ["WordPress", "OpenAI", "REST APIs", "Chatbots", "Guardrails", "Technical SEO"],
     },
   ] satisfies ExperienceItem[],
 
@@ -224,8 +254,8 @@ export const portfolioData = {
         "OpenAI API",
         "Anthropic Claude",
         "Google Gemini",
-        "Llama 4 (Open-Source)",
-        "Qwen (Open-Source)",
+        "LLM Integration",
+        "Function Calling",
       ],
     },
     {
@@ -270,10 +300,23 @@ export const portfolioData = {
     },
     {
       code: "SK-05",
-      title: "Cloud, Backend & Security",
+      title: "Machine Learning & NLP",
+      description: "Classical ML, deep learning, neural networks, and NLP.",
+      items: [
+        "Supervised & Unsupervised Learning",
+        "Classification, Regression & Clustering",
+        "Feature Engineering & Data Preprocessing",
+        "Scikit-learn, NumPy & Pandas",
+        "PyTorch & TensorFlow",
+        "NLP, Transformers & Hugging Face",
+      ],
+    },
+    {
+      code: "SK-06",
+      title: "Backend & Infrastructure",
       description: "Production APIs, containerization, and cloud deployment.",
       items: [
-        "Python",
+        "Python & PHP",
         "FastAPI",
         "Docker",
         "AWS (Bedrock, EC2, IAM)",

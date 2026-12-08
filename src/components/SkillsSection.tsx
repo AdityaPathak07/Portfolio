@@ -17,12 +17,12 @@ const SKILL_TO_CATEGORY: Record<SkillOrbitItem["iconKey"], string> = {
   qdrant: "SK-04",
   redis: "SK-04",
   postgresql: "SK-04",
-  python: "SK-05",
-  fastapi: "SK-05",
-  docker: "SK-05",
-  aws: "SK-05",
-  react: "SK-05",
-  wordpress: "SK-05",
+  python: "SK-06",
+  fastapi: "SK-06",
+  docker: "SK-06",
+  aws: "SK-06",
+  react: "SK-06",
+  wordpress: "SK-06",
   streamlit: "SK-02",
 };
 

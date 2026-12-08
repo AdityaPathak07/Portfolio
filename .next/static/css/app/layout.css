@@ -1506,6 +1506,14 @@
         border-color: color-mix(in oklab, var(--color-white) 25%, transparent);
       }
     }
+    .hover\:border-white\/30:hover {
+      border-color: color-mix(in srgb, #fff 30%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:border-white\/30:hover {
+        border-color: color-mix(in oklab, var(--color-white) 30%, transparent);
+      }
+    }
     .hover\:bg-\[\#3b82f6\]\/15:hover {
       background-color: color-mix(in oklab, #3b82f6 15%, transparent);
     }
@@ -1535,6 +1543,14 @@
     @supports (color: color-mix(in lab, red, red)) {
       .hover\:bg-white\/\[0\.1\]:hover {
         background-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+      }
+    }
+    .hover\:bg-white\/\[0\.08\]:hover {
+      background-color: color-mix(in srgb, #fff 8%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:bg-white\/\[0\.08\]:hover {
+        background-color: color-mix(in oklab, var(--color-white) 8%, transparent);
       }
     }
     .hover\:bg-white\/\[0\.12\]:hover {
@@ -1603,6 +1619,9 @@
     }
     .sm\:grid-cols-2 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .sm\:grid-cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
     .sm\:p-2\.5 {
       padding: calc(var(--spacing) * 2.5);

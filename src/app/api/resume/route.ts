@@ -38,7 +38,8 @@ function buildResumePdf(): Buffer {
   };
 
   pushLine(profile.name.toUpperCase(), 18, 18, true);
-  pushLine(`${profile.email}  |  ${profile.phone}  |  LinkedIn`, 9.5, 20);
+  pushLine(`${profile.email}  |  ${profile.phone}`, 9.5, 14);
+  pushLine(`${profile.linkedinUrl}  |  ${profile.githubUrl}`, 8.5, 20);
 
   pushLine("SUMMARY", 11, 14, true);
   for (const line of wrapText(about.summary, 94)) {
@@ -72,6 +73,11 @@ function buildResumePdf(): Buffer {
   for (const edu of education) {
     pushLine(`${edu.degree} - ${edu.institution} (${edu.period})`, 9, 12);
   }
+  y -= 6;
+
+  pushLine("ACHIEVEMENTS", 11, 14, true);
+  pushLine("- Ranked #1 in operational efficiency out of a 70-member team.", 8.5, 11);
+  pushLine("- Recognized in positive client reviews across Google and other platforms.", 8.5, 11);
   y -= 6;
 
   pushLine("SKILLS", 11, 14, true);
