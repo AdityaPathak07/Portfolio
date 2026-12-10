@@ -26,7 +26,7 @@ function wrapText(text: string, maxChars: number): string[] {
 }
 
 function buildResumePdf(): Buffer {
-  const { profile, about, projects, experience, education, skillCategories } =
+  const { profile, about, projects, experience, education, achievements, skillCategories } =
     portfolioData;
 
   const entries: { text: string; size: number; y: number; bold?: boolean }[] = [];
@@ -76,8 +76,11 @@ function buildResumePdf(): Buffer {
   y -= 6;
 
   pushLine("ACHIEVEMENTS", 11, 14, true);
-  pushLine("- Ranked #1 in operational efficiency out of a 70-member team.", 8.5, 11);
-  pushLine("- Recognized in positive client reviews across Google and other platforms.", 8.5, 11);
+  for (const achievement of achievements) {
+    for (const wrapped of wrapText(`- ${achievement.text}`, 94)) {
+      pushLine(wrapped, 8.5, 11);
+    }
+  }
   y -= 6;
 
   pushLine("SKILLS", 11, 14, true);

@@ -36,6 +36,10 @@ export interface SkillCategory {
   items: string[];
 }
 
+export interface AchievementItem {
+  text: string;
+}
+
 export interface SkillOrbitItem {
   id: string;
   name: string;
@@ -85,7 +89,7 @@ export const portfolioData = {
 
   about: {
     summary:
-      "Software Engineer with 3+ years of experience building production web applications for clients, including LLM chatbots, RAG pipelines, and multi-agent workflows. Hands-on with LangGraph, LangChain, MCP, FastAPI, Pinecone, and pgvector, with a focus on guardrails, human-in-the-loop control, and reliable, grounded answers. Currently pursuing M.Tech in Generative AI & Data Science at IIT Jammu.",
+      "Software Engineer transitioning into AI/ML engineering, with nearly 3 years of web development experience and hands-on work building LLM chatbots and RAG pipelines for client websites. Independent projects in multi-agent systems and multimodal RAG using LangGraph, LangChain, MCP, FastAPI, Pinecone, and pgvector, with a focus on guardrails and human-in-the-loop control. Currently pursuing M.Tech in Generative AI & Data Science at IIT Jammu.",
     pillars: [
       {
         code: "PILLAR 01",
@@ -102,7 +106,9 @@ export const portfolioData = {
     ],
     metrics: [
       { value: "3+", label: "YEARS EXPERIENCE" },
-      { value: "50+", label: "CLIENT WEBSITES" },
+      { value: "20/20", label: "BLOCKED UNSAFE REQUESTS" },
+      { value: "100%", label: "HITL REVIEW COVERAGE" },
+      { value: "25", label: "RAG BENCHMARK QUESTIONS" },
     ],
   },
 
@@ -114,12 +120,12 @@ export const portfolioData = {
       title: "TripBuddy AI",
       subtitle: "MULTI-AGENT TRAVEL PLANNING SYSTEM",
       summary:
-        "Supervisor-driven multi-agent travel planner built with LangGraph, FastAPI, and custom MCP servers with stateful Human-in-the-Loop approval.",
+        "Automates personalized travel planning by generating itineraries, optimizing budgets, incorporating preferences, and keeping final itineraries under Human-in-the-Loop review.",
       highlights: [
         "Architected a multi-agent travel planning system using LangGraph and MCP, orchestrating specialized sub-agents (itinerary, booking, and budget) via a Supervisor-based workflow.",
-        "Implemented input guardrails for prompt/request validation and stateful Human-in-the-Loop (HITL) approval gates to pause execution for user review before finalizing itineraries.",
-        "Built a FastAPI backend integrated with custom MCP servers and client helpers to standardize external API tool-calling, state persistence, and inter-agent communication.",
-        "Implemented persistent, resumable workflows with LangGraph's PostgreSQL checkpointer and end-to-end LangSmith tracing for agent runs, tool calls, latency, and token usage.",
+        "Identified the slowest agent step and highest token-cost calls through LangSmith traces, then reduced average plan latency from 31 seconds to 20 seconds by parallelizing tool calls.",
+        "Blocked 20 of 20 invalid, off-topic, and prompt-injection requests from reaching the agents, and kept 100% of itineraries under user review before finalization through input guardrails and stateful HITL approval gates.",
+        "Implemented persistent, resumable workflows with LangGraph's PostgreSQL checkpointer so conversation and agent state survive restarts and HITL approval pauses, plus end-to-end LangSmith tracing.",
       ],
       tags: [
         "LangGraph",
@@ -139,10 +145,13 @@ export const portfolioData = {
       title: "Multimodal PDF Chatbot",
       subtitle: "RAG-BASED DOCUMENT INTELLIGENCE",
       summary:
-        "End-to-end multimodal document Q&A pipeline extracting embedded tables, charts, and images alongside text for source-cited hybrid retrieval.",
+        "Multimodal PDF Q&A chatbot that answers questions with page-level citations and inline charts by combining extracted text, markdown tables, and vision-summarized charts.",
       highlights: [
-        "Built an end-to-end Multimodal RAG system using PyMuPDF and Text LLM / Vision LLM to extract and summarize embedded tables, charts, and images alongside text.",
-        "Indexed multimodal embeddings in Pinecone with hybrid retrieval, delivering context-aware, source-cited answers via a Streamlit interface.",
+        "Extracted text, markdown tables, and vision-summarized charts with PyMuPDF, embedded content with all-MiniLM-L6-v2, and indexed it in Pinecone for Groq-powered Streamlit Q&A.",
+        "Raised MRR@3 from 0.873 to 0.933 and Top-3 page hit rate from 96% to 100% on a 25-question, 4-PDF benchmark using BM25 + dense hybrid search with Reciprocal Rank Fusion.",
+        "Audited answer quality with an LLM-as-judge, measuring 92% groundedness and 100% accuracy on the same test set.",
+        "Eliminated repeat vision-model and embedding API calls on re-uploaded PDFs by isolating each document in a SHA-256 namespace and skipping already-indexed files.",
+        "Enforced context-only answering with page-level citations and small-talk routing, so greetings bypass retrieval and unsupported questions are not answered from guesses.",
       ],
       tags: [
         "Multimodal RAG",
@@ -165,8 +174,8 @@ export const portfolioData = {
         "Voice-controlled coding assistant that generates code, explains project context, and writes files safely through natural conversation.",
       highlights: [
         "Engineered a streaming voice pipeline from speech recognition through Gemini to OpenAI TTS, reducing response latency from 25.5 seconds to 2.4 seconds by speaking sentence-sized chunks while the model generated text.",
-        "Designed a stateful LangGraph workflow using StateGraph, ToolNode, and checkpointing, with tools to create files and read project files.",
-        "Added Human-in-the-Loop approval through LangGraph interrupts before file writes or overwrites, plus path validation that blocks absolute paths and traversal to sandbox writes.",
+        "Designed a stateful LangGraph workflow using StateGraph, ToolNode, and checkpointing, with tools to create files and read project files so the assistant can explain the codebase.",
+        "Added Human-in-the-Loop approval via LangGraph interrupts before file writes or overwrites, plus path validation that blocks absolute paths and traversal to sandbox writes.",
       ],
       tags: [
         "Gemini",
@@ -184,15 +193,14 @@ export const portfolioData = {
   experience: [
     {
       id: "vsplash",
-      role: "WordPress Developer",
+      role: "WordPress Integrator (AI Integration)",
       company: "Vsplash",
       period: "11/2024 – 10/2026",
-      badge: "AI & WEB ENGINEERING",
+      badge: "AI INTEGRATION",
       bullets: [
-        "Built and deployed an AI chatbot for e-commerce clients using the OpenAI API, integrated into WordPress/WooCommerce through a custom plugin with secure REST endpoints.",
-        "Built a RAG pipeline with OpenAI embeddings and PostgreSQL (pgvector) that indexed WooCommerce products and support content and stayed synchronized through WordPress hooks.",
-        "Developed custom Gutenberg blocks in React that call the OpenAI API to generate WooCommerce product descriptions, with a review step before publishing.",
-        "Developed and optimized 50+ client WordPress and WooCommerce websites from Figma designs, improving Core Web Vitals and contributing to up to 40% organic traffic growth.",
+        "Built and deployed an AI chatbot for e-commerce clients using the OpenAI API, integrated into WordPress/WooCommerce through a custom plugin with secure REST endpoints, with the supporting backend hosted on AWS EC2.",
+        "Implemented a RAG pipeline with OpenAI embeddings and PostgreSQL (pgvector) that indexed WooCommerce products and support content and stayed in sync via WordPress hooks, so the chatbot answered from client data and reduced repetitive support queries.",
+        "Configured AWS IAM least-privilege roles to manage API and database access securely without hardcoding credentials in the WordPress codebase.",
       ],
       tags: [
         "WordPress",
@@ -208,14 +216,14 @@ export const portfolioData = {
     },
     {
       id: "turnonweb",
-      role: "WordPress Developer and SEO Expert",
+      role: "WordPress Developer & SEO Expert, LLM Integration",
       company: "TurnOnWeb Solutions",
       period: "03/2024 – 11/2024",
-      badge: "PRODUCTION & SEO",
+      badge: "LLM INTEGRATION & SEO",
       bullets: [
-        "Engineered AI chatbots for healthcare and restaurant client websites using the OpenAI API, integrated through custom WordPress plugins and secure server-side REST endpoints.",
-        "Designed system prompts and guardrails for the healthcare assistant to answer only from approved clinic content and avoid medical advice; configured restaurant assistance for menu, hours, and reservation questions.",
-        "Improved technical SEO, on-page optimization, and Core Web Vitals for client WordPress sites, contributing to up to 40% organic traffic growth.",
+        "Developed domain-specific conversational assistants for a healthcare clinic and a restaurant, handling appointment, menu, hours, and reservation queries directly on the client website.",
+        "Designed system prompts and guardrails per chatbot: the clinic assistant answered only from approved content and never gave medical advice.",
+        "Used Google Analytics and Search Console data to find high-intent keywords and underperforming pages, then improved on-page SEO, schema markup, and Core Web Vitals for client sites.",
       ],
       tags: ["WordPress", "OpenAI", "REST APIs", "Chatbots", "Guardrails", "Technical SEO"],
     },
@@ -244,6 +252,15 @@ export const portfolioData = {
       ],
     },
   ] satisfies EducationItem[],
+
+  achievements: [
+    {
+      text: "Ranked #1 in operational efficiency out of a 70-member team, earning performance incentives and company recognition awards.",
+    },
+    {
+      text: "Recognized in positive client reviews across Google and other platforms for exceptional service and work quality.",
+    },
+  ] satisfies AchievementItem[],
 
   skillCategories: [
     {
@@ -291,11 +308,10 @@ export const portfolioData = {
       description: "Low-latency semantic indexing, caching, and hybrid storage.",
       items: [
         "Pinecone",
-        "Chroma",
-        "FAISS",
         "Qdrant",
         "Redis",
         "PostgreSQL (pgvector)",
+        "Neo4j",
       ],
     },
     {
@@ -308,7 +324,11 @@ export const portfolioData = {
         "Feature Engineering & Data Preprocessing",
         "Scikit-learn, NumPy & Pandas",
         "PyTorch & TensorFlow",
-        "NLP, Transformers & Hugging Face",
+        "Neural Networks",
+        "Natural Language Processing (NLP)",
+        "Transformers",
+        "Fine-Tuning",
+        "Hugging Face",
       ],
     },
     {
